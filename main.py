@@ -39,7 +39,7 @@ filtered_quality_metrics = quality_metrics.loc[(quality_metrics['firing_rate']>m
 
 good_units_ids = filtered_quality_metrics['Unnamed: 0'].values
 
-fig, ax = plt.subplots(1, 1)
+fig, ax = plt.subplots(1, 1) #TODO extract this into own plotting function
 sw.plot_rasters(analyzer, unit_ids=good_units_ids, ax=ax)
 ax.plot(np.arange(0, len(loom_stim_trace))/30303.0, loom_stim_trace/700)
 plt.show()
