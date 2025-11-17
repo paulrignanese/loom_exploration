@@ -1,10 +1,12 @@
 import pandas
 import spikeinterface as si
 import spikeinterface.extractors as se
+import spikeinterface.widgets as sw
 import os
 import matplotlib.pyplot as plt
 import matplotlib
 import pandas as pd
+import numpy as np
 matplotlib.use('TkAgg')
 
 base_dir_path = '/home/paul/Desktop/neuropixel/1225'
@@ -34,4 +36,11 @@ filtered_quality_metrics = quality_metrics.loc[(quality_metrics['firing_rate']>m
                                                &(quality_metrics['isi_violations_ratio']<max_isi_violation_ratio)
                                                &(quality_metrics['presence_ratio']>min_presence_ratio)
                                                &(quality_metrics['snr']>min_snr)]
+
+good_units_ids = filtered_quality_metrics['Unnamed: 0'].values
+
+fig, ax = plt.subplots(1, 1)
+sw.plot_rasters(analyzer, unit_ids=good_units_ids, ax=ax)
+ax.plot(np.arange(0, len(loom_stim_trace))/30303.0, loom_stim_trace/700)
+plt.show()
 print()
