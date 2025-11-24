@@ -1,15 +1,12 @@
 import pandas
 import spikeinterface as si
 import spikeinterface.extractors as se
-import spikeinterface.widgets as sw
 import os
-import matplotlib.pyplot as plt
 import matplotlib
-import pandas as pd
-import numpy as np
 
 from params import base_dir_path, num_channels_loom, loom_stim_sampling_rate, min_firing_rate, max_isi_violation_ratio, \
     min_presence_ratio, min_snr
+from plotting import plot_raster_with_loom_trace
 
 matplotlib.use('TkAgg')
 
@@ -33,16 +30,6 @@ filtered_quality_metrics = quality_metrics.loc[(quality_metrics['firing_rate']>m
                                                &(quality_metrics['snr']>min_snr)]
 
 good_units_ids = filtered_quality_metrics['Unnamed: 0'].values
-
-
-def plot_raster_with_loom_trace(analyzer, good_units_ids, loom_stim_trace, loom_stim_sampling_rate, loom_trace_scaling_factor):
-    fig, ax = plt.subplots(1, 1)
-    sw.plot_rasters(analyzer, unit_ids=good_units_ids, ax=ax)
-    ax.plot(np.arange(0, len(loom_stim_trace)) / loom_stim_sampling_rate, loom_stim_trace / loom_trace_scaling_factor)
-    ax.spines['top'].set_visible(True)
-    ax.spines['right'].set_visible(True)
-    
-    plt.show()
 
 loom_trace_scaling_factor = 700
 
